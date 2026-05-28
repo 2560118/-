@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- 
+      【ヘッダー情報（メタデータ）の定義】
+      ブラウザや検索エンジン（SEO）にWebサイトの情報を伝えるための設定です。
+    -->
+    <meta charset="UTF-8">
+    <!-- スマホやタブレットなどの画面サイズに合わせて正しく表示させるための設定です（レスポンシブ対応） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="共創工学部の魅力を紹介するスペシャルサイト。テクノロジー、デザイン、社会課題解決を学び、未来を共につくる人材を育成します。高校生向けオープンキャンパス情報も掲載！">
+    
+    <!-- ページのタイトル（ブラウザのタブに表示されます） -->
+    <title>未来を共につくる！共創工学部の魅力紹介</title>
+
+    <!-- 
+      【Google Fontsの導入】
+      Webサイトのフォントを美しく整えるために、モダンな書体「Plus Jakarta Sans」と「Noto Sans JP」を読み込みます。
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- 
+      【外部CSSファイルの読み込み】
+      別ファイル「style.css」で定義したデザインやレイアウトをこのHTMLに適用します。
+    -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 
+      【ヘッダー (Header)】
+      ページの最上部。ロゴやナビゲーションメニューを配置します。
+    -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="#hero">
+                    <span class="logo-accent">Co-Creative</span> Engineering
+                    <span class="logo-sub">共創工学部</span>
+                </a>
+            </div>
+            <!-- ナビゲーションメニュー。各セクションへのリンク（アンカーリンク）を設定しています。 -->
+            <nav class="nav-menu">
+                <a href="#features" class="nav-link">特徴</a>
+                <a href="#learning" class="nav-link">学びのイメージ</a>
+                <a href="#diagnostic" class="nav-link">適性診断</a>
+                <a href="#more-info" class="nav-btn">もっと知る</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 
+      【メインコンテンツエリア (Main)】
+      Webサイトの主要なコンテンツを囲みます。
+    -->
+    <main>
+
+        <!-- 
+          【1. ヒーローセクション（トップビジュアル）】
+          最初に目に入る最も重要なエリア。キャッチコピーを大きく表示します。
+        -->
+        <section id="hero" class="hero-section">
+            <!-- 背景に動的なグラデーションや幾何学的な装飾をCSSで追加するためのコンテナ -->
+            <div class="hero-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+            </div>
+            
+            <div class="hero-content">
+                <span class="hero-tag fade-in">新時代の工学を学ぼう</span>
+                <!-- 
+                  【キャッチコピー】
+                  共創工学部のコンセプトを高校生に響く短い言葉で表現しています。
+                -->
+                <h1 class="hero-title fade-in">
+                    テクノロジー <span class="text-gradient">×</span> デザイン <span class="text-gradient">×</span> 社会<br>
+                    新しい未来を、君と「共創」する。
+                </h1>
+                <p class="hero-subtitle fade-in">
+                    ひとりの技術から、みんなのイノベーションへ。<br>
+                    共創工学部は、異なる分野を掛け合わせ、仲間と共に新しい価値を生み出す学部です。
+                </p>
+                <p class="hero-notice fade-in">
+                    ※ このサイトはお茶の水女子大学共創工学部「デザイン思考とロジックモデル」講義の一環で作成されています（チームI）
+                </p>
+                <!-- 次のアクションへ誘うボタン -->
+                <div class="hero-actions fade-in">
+                    <a href="#features" class="btn btn-primary">魅力を探検する</a>
+                    <a href="#diagnostic" class="btn btn-secondary">適性を診断する</a>
+                </div>
+            </div>
+            <!-- スクロールを促すアニメーションアイコン -->
+            <div class="scroll-indicator">
+                <span>SCROLL</span>
+                <div class="mouse-icon">
+                    <div class="wheel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          【2. 特徴セクション】
+          共創工学部の強みや特徴を3つに分けて分かりやすく紹介します。
+        -->
+        <section id="features" class="features-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">OUR VALUES</span>
+                    <h2 class="section-title">共創工学部の「3つ」の特徴</h2>
+                    <p class="section-desc">従来の工学の枠を超えた、新しい学びのカタチがここにあります。</p>
+                </div>
+
+                <!-- 3つの特徴を並べるグリッドレイアウト -->
+                <div class="features-grid">
+                    
+                    <!-- 特徴 1 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon-wrapper color-1">
+                            <!-- SVGによるアイコン表現：綺麗で軽量、どの画面サイズでもくっきり表示されます -->
+                            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <h3>分野を超えたハイブリッドな学び</h3>
+                        <p>プログラミング（IT）だけでなく、デザイン思考や、社会・環境問題の解決策まで幅広く学びます。多様な専門領域をかけあわせる力（＝共創力）を養います。</p>
+                    </div>
+
+                    <!-- 特徴 2 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon-wrapper color-2">
+                            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                            </svg>
+                        </div>
+                        <h3>社会とつながる実践的プロジェクト</h3>
+                        <p>企業や地方自治体が抱える「リアルな課題」をテーマに、実践的なグループワーク（PBL）を行います。教科書の中だけではない、生きた課題解決力を磨きます。</p>
+                    </div>
+
+                    <!-- 特徴 3 -->
+                    <div class="feature-card scroll-reveal">
+                        <div class="feature-icon-wrapper color-3">
+                            <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3>多様な仲間とのチーム開発</h3>
+                        <p>バックグラウンドや得意分野が異なる仲間が集まります。お互いの個性をリスペクトし、対話を重ねながら協力してアイデアをカタチにするコミュニケーションスキルが身につきます。</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          【3. 学びのイメージセクション】
+          学生生活や講義、実習の具体的なイメージを魅力的なカード形式で可視化します。
+        -->
+        <section id="learning" class="learning-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">CURRICULUM FLOW</span>
+                    <h2 class="section-title">学びのイメージとステップ</h2>
+                    <p class="section-desc">4年間でどのようなステップを経て、共創のプロフェッショナルになるかをイメージしてみましょう。</p>
+                </div>
+
+                <!-- 学びのイメージカードリスト -->
+                <div class="learning-cards">
+
+                    <!-- カード 1 -->
+                    <article class="learning-card scroll-reveal">
+                        <div class="card-visual visual-1">
+                            <!-- 
+                              CSSグラデーションとSVGを組み合わせた、美しいビジュアルエリア。
+                              画像ファイルの代わりに軽量で鮮明なSVGイラストを表示しています。
+                            -->
+                            <svg viewBox="0 0 200 200" width="120" height="120">
+                                <defs>
+                                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#ff7e5f;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#feb47b;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="80" fill="url(#grad1)" opacity="0.15" />
+                                <rect x="60" y="50" width="80" height="100" rx="10" fill="none" stroke="#ff7e5f" stroke-width="4" />
+                                <circle cx="100" cy="80" r="15" fill="#ff7e5f" />
+                                <line x1="80" y1="120" x2="120" y2="120" stroke="#ff7e5f" stroke-width="4" stroke-linecap="round" />
+                                <line x1="90" y1="135" x2="110" y2="135" stroke="#ff7e5f" stroke-width="4" stroke-linecap="round" />
+                            </svg>
+                            <span class="card-step">STEP 01</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>デザイン思考と発想法</h3>
+                            <p class="card-meta">1年次〜 / 基礎講義・演習</p>
+                            <p class="card-text">人々の潜在的なニーズを見つけ出し、ブレインストーミングやユーザー調査を通じて、自由で柔軟な解決アイデアをゼロから創り出す方法をマスターします。</p>
+                        </div>
+                    </article>
+
+                    <!-- カード 2 -->
+                    <article class="learning-card scroll-reveal">
+                        <div class="card-visual visual-2">
+                            <svg viewBox="0 0 200 200" width="120" height="120">
+                                <defs>
+                                    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00c6ff;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#0072ff;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="80" fill="url(#grad2)" opacity="0.15" />
+                                <rect x="50" y="70" width="100" height="60" rx="5" fill="none" stroke="#0072ff" stroke-width="4" />
+                                <line x1="80" y1="130" x2="70" y2="150" stroke="#0072ff" stroke-width="4" stroke-linecap="round" />
+                                <line x1="120" y1="130" x2="130" y2="150" stroke="#0072ff" stroke-width="4" stroke-linecap="round" />
+                                <line x1="60" y1="150" x2="140" y2="150" stroke="#0072ff" stroke-width="4" stroke-linecap="round" />
+                                <polyline points="70 95 90 105 130 85" fill="none" stroke="#00c6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <span class="card-step">STEP 02</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>AIとデータサイエンス</h3>
+                            <p class="card-meta">2年次〜 / 専門技術</p>
+                            <p class="card-text">現代社会に不可欠なプログラミング、AIの活用、ビッグデータの解析手法を学びます。データを客観的に読み解くことで、確かな根拠に基づいた技術的アプローチを学びます。</p>
+                        </div>
+                    </article>
+
+                    <!-- カード 3 -->
+                    <article class="learning-card scroll-reveal">
+                        <div class="card-visual visual-3">
+                            <svg viewBox="0 0 200 200" width="120" height="120">
+                                <defs>
+                                    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00f2fe;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#4facfe;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="100" cy="100" r="80" fill="url(#grad3)" opacity="0.15" />
+                                <path d="M100 40 L140 80 L120 80 L120 130 L80 130 L80 80 L60 80 Z" fill="none" stroke="#4facfe" stroke-width="4" stroke-linejoin="round" />
+                                <circle cx="100" cy="150" r="8" fill="#00f2fe" />
+                            </svg>
+                            <span class="card-step">STEP 03</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>プロトタイピング＆社会実装</h3>
+                            <p class="card-meta">3年次〜 / 実践演習</p>
+                            <p class="card-text">3Dプリンターやアプリ開発ツールを使用し、頭の中のアイデアをすばやくカタチ（試作品）にします。実際にユーザーに試してもらい、フィードバックを得て改善を繰り返します。</p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          【4. インタラクティブセクション: 共創適性ミニチェック】
+          ただ読むだけでなく、ユーザーが参加して楽しめる仕掛けを用意しました。
+        -->
+        <section id="diagnostic" class="diagnostic-section section-padding">
+            <div class="container">
+                <div class="diagnostic-card">
+                    <div class="diagnostic-header">
+                        <span class="badge">1分でわかる！</span>
+                        <h2>共創適性ミニチェック</h2>
+                        <p>あなたは「共創工学部」にどれくらい向いている？簡単な3つの質問に答えて診断してみましょう！</p>
+                    </div>
+
+                    <!-- 質問リスト -->
+                    <form id="diagnostic-form" class="diagnostic-form">
+                        <div class="question-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="q1" id="q1">
+                                <span class="checkmark"></span>
+                                <span class="question-text">Q1. ITやAI、デザイン、社会問題など、いろんな分野に面白そうだなと興味がある</span>
+                            </label>
+                        </div>
+
+                        <div class="question-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="q2" id="q2">
+                                <span class="checkmark"></span>
+                                <span class="question-text">Q2. ひとりだけで作業するより、みんなでおしゃべりしながらアイデアを出す方が好き</span>
+                            </label>
+                        </div>
+
+                        <div class="question-item">
+                            <label class="checkbox-container">
+                                <input type="checkbox" name="q3" id="q3">
+                                <span class="checkmark"></span>
+                                <span class="question-text">Q3. 日常生活で「もっとこうなったら便利なのに」「これってなんで不便なんだろう？」と考えることがある</span>
+                            </label>
+                        </div>
+
+                        <div class="form-action">
+                            <!-- JavaScriptで診断結果を呼び出すボタン -->
+                            <button type="button" id="btn-diagnose" class="btn btn-primary btn-block">診断結果を見る</button>
+                        </div>
+                    </form>
+
+                    <!-- 診断結果表示エリア（初期状態は隠されています） -->
+                    <div id="diagnostic-result" class="diagnostic-result hidden">
+                        <div class="result-divider"></div>
+                        <div class="result-score-wrapper">
+                            <p class="result-label">あなたの「共創」度</p>
+                            <div class="score-display"><span id="score-number">0</span>%</div>
+                        </div>
+                        <h3 id="result-title">診断タイトル</h3>
+                        <p id="result-desc">診断結果の詳細説明テキストが入ります。</p>
+                        <button type="button" id="btn-reset" class="btn btn-text">もう一度診断する</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          【5. もっと知りたい人へ セクション】
+          まとめと、オープンキャンパスや資料請求などのネクストステップへの案内です。
+        -->
+        <section id="more-info" class="more-info-section section-padding">
+            <div class="more-info-bg-glow"></div>
+            <div class="container">
+                <div class="more-info-content">
+                    <span class="badge">NEXT STEP</span>
+                    <h2 class="more-info-title">もっと知りたい人へ</h2>
+                    <p class="more-info-lead">
+                        「共創工学部」での毎日は、新しい発見とワクワクで溢れています。<br>
+                        未来の社会をどうデザインするか、私たちと一緒に考えてみませんか？
+                    </p>
+                    <p class="more-info-sub">
+                        オープンキャンパスでは、先輩たちの作ったプロトタイプを実際に触ったり、模擬講義を体験することができます。疑問や不安があれば、何でも相談してください！
+                    </p>
+
+                    <!-- 各種案内用ボタン（高校生向けネクストステップ） -->
+                    <div class="info-actions">
+                        <a href="https://example.com/opencampus" target="_blank" rel="noopener noreferrer" class="info-card-btn">
+                            <div class="btn-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="btn-content">
+                                <span class="btn-label">Webでかんたん</span>
+                                <span class="btn-main-text">パンフレット・資料請求</span>
+                            </div>
+                        </a>
+
+                        <a href="https://example.com/opencampus" target="_blank" rel="noopener noreferrer" class="info-card-btn highlight">
+                            <div class="btn-icon">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <div class="btn-content">
+                                <span class="btn-label">体験型イベント満載</span>
+                                <span class="btn-main-text">オープンキャンパス情報</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 
+      【フッター (Footer)】
+      ページの最下部。コピーライトや補助リンクを配置します。
+    -->
+    <footer class="site-footer">
+        <div class="container">
+            <p class="footer-logo">Co-Creative Engineering</p>
+            <p class="footer-copyright">&copy; 2026 共創工学部 スペシャル紹介サイト. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 
+      【外部JavaScriptファイルの読み込み】
+      HTMLの解析が終わった後にJavaScriptを実行させるため、bodyの閉じタグ直前に記述します。
+    -->
+    <script src="script.js"></script>
+</body>
+</html>

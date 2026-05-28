@@ -1,0 +1,996 @@
+/* 
+  =========================================
+  【共創工学部紹介Webサイト スタイルシート】
+  =========================================
+  このCSSでは、Webサイトの「色」「フォント」「レイアウト」「アニメーション」を定義します。
+  初心者でも理解しやすいように、各設定の役割を解説しています。
+*/
+
+/* 
+  【1. カスタム変数（CSS Variables）の定義】
+  Webサイト全体で使う色やフォントをまとめて管理するための変数です。
+  一箇所を変更するだけで、全体のデザインを一括で調整できます。
+*/
+:root {
+    /* メインカラー（コーラルオレンジ）：活動的で親しみやすい印象 */
+    --color-primary: hsl(16, 100%, 60%);
+    --color-primary-hover: hsl(16, 95%, 52%);
+    --color-primary-light: hsl(16, 100%, 95%);
+
+    /* セカンダリカラー（インディゴブルー）：知性とテクノロジーの象徴 */
+    --color-secondary: hsl(225, 75%, 50%);
+    --color-secondary-hover: hsl(225, 75%, 40%);
+    --color-secondary-light: hsl(225, 100%, 96%);
+
+    /* アクセントカラー（ミントグリーン）：調和と未来感 */
+    --color-accent: hsl(162, 75%, 40%);
+    --color-accent-light: hsl(162, 75%, 95%);
+
+    /* 文字色と背景色 */
+    --color-text-dark: hsl(220, 30%, 15%);     /* 本文の文字（濃いグレー） */
+    --color-text-muted: hsl(220, 15%, 45%);   /* 補足の文字（薄いグレー） */
+    --color-bg-light: hsl(210, 40%, 98%);      /* 全体の背景色（ごく薄いブルーグレー） */
+    --color-bg-card: hsl(0, 0%, 100%);         /* カードの背景色（純白） */
+    
+    /* フォント設定 */
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+
+    /* アニメーション用の遷移時間 */
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    
+    /* カードの角の丸み */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    
+    /* シャドウ（影）の設定：立体感を出すために使用します */
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 20px rgba(18, 38, 63, 0.08);
+    --shadow-lg: 0 20px 40px rgba(18, 38, 63, 0.12);
+}
+
+/* 
+  【2. 基本設定（ブラウザのデフォルト初期化）】
+  ブラウザごとに異なる余白や設定を統一し、デザイン崩れを防ぎます。
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* 余白を含んだサイズ計算にする設定 */
+}
+
+/* ページ全体の設定 */
+html {
+    scroll-behavior: smooth; /* リンクをクリックしたときに滑らかにスクロールさせる設定 */
+    font-size: 16px;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+    line-height: 1.7; /* 行間を広めにして読みやすくします */
+    overflow-x: hidden; /* 横スクロールバーの発生を防ぎます */
+}
+
+/* リンクのデフォルト設定をリセット */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+/* コンテナ：画面の中央寄せと最大幅の制限 */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* セクション全体の余白設定 */
+.section-padding {
+    padding: 100px 0;
+}
+
+/* 
+  【3. ヘッダー (Header) のスタイル】
+  上部に固定し、すりガラスのようなエフェクト（グラスモルフィズム）を適用します。
+*/
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* 他の要素よりも常に手前に表示させます */
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px); /* 背景をぼかすグラスモルフィズム効果 */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between; /* 左右の両端に要素を配置 */
+    align-items: center; /* 縦方向の中央揃え */
+}
+
+/* ロゴのスタイル */
+.logo a {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-text-dark);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-accent {
+    color: var(--color-primary);
+}
+
+.logo-sub {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    margin-top: -2px;
+}
+
+/* ナビゲーションメニュー */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px; /* メニュー間の間隔 */
+}
+
+.nav-link {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+}
+
+.nav-link:hover {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+/* 
+  【4. ボタンコンポーネント】
+  共通して使えるボタンのスタイルです。
+*/
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    font-weight: 700;
+    border-radius: 50px; /* 完全に丸いボタン */
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+}
+
+/* メインのアクションボタン */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px); /* ホバー時に少し上に浮き上がらせる効果 */
+    box-shadow: 0 8px 15px rgba(255, 126, 95, 0.3);
+}
+
+/* サブのアクションボタン */
+.btn-secondary {
+    background-color: white;
+    color: var(--color-secondary);
+    border: 2px solid var(--color-secondary-light);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary-light);
+    transform: translateY(-2px);
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    padding: 8px 16px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.btn-text:hover {
+    color: var(--color-primary);
+}
+
+/* 
+  【5. ヒーローセクション（ファーストビュー）】
+  大きなグラデーションと浮遊する円形の背景で、ワクワク感を演出します。
+*/
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    padding-top: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    overflow: hidden;
+}
+
+/* 背景のカラフルな装飾円 */
+.hero-bg-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* マウス操作を透過させます */
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px); /* ぼかすことで柔らかい光のように見せます */
+    opacity: 0.15;
+}
+
+.shape-1 {
+    top: 10%;
+    right: 5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--color-primary) 0%, rgba(255,255,255,0) 70%);
+}
+
+.shape-2 {
+    bottom: 5%;
+    left: 5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--color-secondary) 0%, rgba(255,255,255,0) 70%);
+}
+
+.hero-content {
+    max-width: 800px;
+    text-align: center;
+    padding: 0 24px;
+    z-index: 10;
+}
+
+.hero-tag {
+    display: inline-block;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border-radius: 50px;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+}
+
+/* テキストグラデーション */
+.text-gradient {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 900;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--color-text-muted);
+    margin-bottom: 16px;
+}
+
+.hero-notice {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 40px;
+    opacity: 0.8;
+    line-height: 1.5;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* スクロール誘導マーク */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    letter-spacing: 0.1em;
+    z-index: 10;
+}
+
+.mouse-icon {
+    width: 24px;
+    height: 38px;
+    border: 2px solid var(--color-text-muted);
+    border-radius: 12px;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scroll-wheel 1.6s infinite; /* アニメーションの繰り返し */
+}
+
+@keyframes scroll-wheel {
+    0% { top: 6px; opacity: 1; }
+    50% { top: 16px; opacity: 0; }
+    100% { top: 6px; opacity: 1; }
+}
+
+/* 
+  【6. セクションのヘッダー】
+  各コーナーのタイトルの共通デザインです。
+*/
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px;
+}
+
+.section-subtitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.section-desc {
+    color: var(--color-text-muted);
+}
+
+/* 
+  【7. 特徴セクション】
+  フレックスボックスとCSSグリッドを使ってレイアウトします。
+*/
+.features-section {
+    background-color: var(--color-bg-light);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3列のグリッドレイアウト */
+    gap: 32px;
+}
+
+/* 特徴カード */
+.feature-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-md);
+    padding: 40px 32px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: transparent;
+    transition: var(--transition-smooth);
+}
+
+/* ホバー時の装飾変化 */
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-card:hover::before {
+    background-color: var(--color-primary);
+}
+
+/* 各アイコンのカラフルな背景設定 */
+.feature-icon-wrapper {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.feature-icon-wrapper.color-1 {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.feature-icon-wrapper.color-2 {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary);
+}
+
+.feature-icon-wrapper.color-3 {
+    background-color: var(--color-accent-light);
+    color: var(--color-accent);
+}
+
+.feature-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+
+/* 
+  【8. 学びのイメージセクション】
+  大きめのカードが縦一列、またはジグザグに並ぶような見やすいレイアウト。
+*/
+.learning-section {
+    background-color: white;
+}
+
+.learning-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* カード同士の隙間 */
+}
+
+/* 個別の学びカード */
+.learning-card {
+    display: flex;
+    background-color: var(--color-bg-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden; /* 中身の角丸のはみ出しを防ぎます */
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.learning-card:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-md);
+}
+
+/* カードの画像・イラスト領域 */
+.card-visual {
+    width: 35%;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* 各イラスト背景のグラデーション分け */
+.visual-1 { background-color: var(--color-primary-light); }
+.visual-2 { background-color: var(--color-secondary-light); }
+.visual-3 { background-color: var(--color-accent-light); }
+
+.card-step {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+    color: var(--color-text-dark);
+}
+
+/* カードのテキスト説明領域 */
+.card-body {
+    padding: 40px;
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-meta {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.learning-card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.card-text {
+    color: var(--color-text-muted);
+}
+
+/* 
+  【9. 適性診断セクション】
+  対話型のコンポーネント。影を強調し、視線を集めます。
+*/
+.diagnostic-section {
+    background-color: var(--color-bg-light);
+}
+
+.diagnostic-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    padding: 60px 48px;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.diagnostic-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.diagnostic-header h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.diagnostic-header p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.badge {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* チェックボックスのデザインカスタマイズ */
+.question-item {
+    margin-bottom: 20px;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    cursor: pointer;
+    font-size: 1.05rem;
+    user-select: none;
+    padding: 16px 20px;
+    border: 2px solid var(--color-bg-light);
+    border-radius: var(--radius-sm);
+    transition: var(--transition-smooth);
+}
+
+/* ホバー時にカード全体を選択しやすく明るくします */
+.checkbox-container:hover {
+    background-color: var(--color-bg-light);
+    border-color: #e0e6ed;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* 自作のチェックボックス外枠 */
+.checkmark {
+    position: relative;
+    height: 24px;
+    width: 24px;
+    background-color: white;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    margin-right: 16px;
+    flex-shrink: 0; /* チェックボックスの変形を防ぐ */
+    transition: var(--transition-smooth);
+}
+
+/* チェックが入ったときの動作 */
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* チェックマークの内側のチェック（L字部分）の作成 */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 6px;
+    height: 11px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg);
+}
+
+/* 選択されたカードのボーダー色を変える */
+.checkbox-container input:checked ~ .question-text {
+    font-weight: 700;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    transform: scale(1.05);
+}
+
+.question-text {
+    line-height: 1.4;
+}
+
+.form-action {
+    margin-top: 32px;
+}
+
+.btn-block {
+    width: 100%;
+    padding: 16px;
+}
+
+/* 診断結果表示エリア */
+.diagnostic-result {
+    text-align: center;
+    margin-top: 40px;
+    animation: fadeInResult 0.5s ease forwards;
+}
+
+@keyframes fadeInResult {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important; /* JavaScript側で非表示にするクラス */
+}
+
+.result-divider {
+    height: 1px;
+    background-color: var(--color-bg-light);
+    margin-bottom: 30px;
+}
+
+.result-score-wrapper {
+    margin-bottom: 16px;
+}
+
+.result-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.score-display {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    line-height: 1;
+}
+
+.diagnostic-result h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--color-text-dark);
+}
+
+.diagnostic-result p {
+    color: var(--color-text-muted);
+    max-width: 500px;
+    margin: 0 auto 24px;
+    line-height: 1.6;
+}
+
+/* 
+  【10. もっと知りたい人へ セクション】
+  ダイナミックなグラデーション背景と大きなバナー形式のボタン。
+*/
+.more-info-section {
+    position: relative;
+    background: linear-gradient(135deg, hsl(225, 75%, 25%) 0%, hsl(225, 75%, 15%) 100%);
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+.more-info-bg-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 126, 95, 0.15) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+}
+
+.more-info-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.more-info-content .badge {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-bottom: 24px;
+}
+
+.more-info-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.more-info-lead {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    opacity: 0.95;
+}
+
+.more-info-sub {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 48px;
+    line-height: 1.8;
+}
+
+/* アクションカード風の2連ボタン */
+.info-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.info-card-btn {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+
+.info-card-btn:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-4px);
+}
+
+/* 強調ボタン（オープンキャンパス側） */
+.info-card-btn.highlight {
+    background-color: var(--color-primary);
+    border: none;
+}
+
+.info-card-btn.highlight:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 8px 24px rgba(255, 126, 95, 0.4);
+}
+
+.btn-icon {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.btn-main-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* 
+  【11. フッター】
+  コピーライトなどの配置を行います。
+*/
+.site-footer {
+    background-color: hsl(220, 30%, 12%);
+    color: rgba(255, 255, 255, 0.5);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-logo {
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+/* 
+  【12. アニメーション（スクロールトリガー用）】
+  JavaScriptで画面に入ってきた判定（クラス付与）をして、動かすためのアニメーションです。
+*/
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* JavaScriptでこのクラスがついたら、透明度と位置を戻して表示させます */
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 最初のヒーローのフェードイン */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: simpleFadeIn 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.hero-title.fade-in { animation-delay: 0.2s; }
+.hero-subtitle.fade-in { animation-delay: 0.4s; }
+.hero-notice.fade-in { animation-delay: 0.6s; }
+.hero-actions.fade-in { animation-delay: 0.8s; }
+
+@keyframes simpleFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 
+  【13. レスポンシブ対応 (Media Queries)】
+  画面の幅が狭いデバイス（スマートフォンなど）でレイアウトを最適化します。
+*/
+@media (max-width: 992px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr); /* 中画面では特徴を2列に */
+    }
+
+    .learning-card {
+        flex-direction: column; /* 学びカードの画像と文字を縦並びに変更 */
+    }
+
+    .card-visual {
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .card-body {
+        width: 100%;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 15px; /* スマホサイズでフォントサイズをやや小さめに */
+    }
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .site-header {
+        padding: 8px 0;
+    }
+
+    .nav-menu {
+        display: none; /* スマホ用メニューが別にあるべきですが、今回はシンプルに非表示または非表示＋「もっと知る」ボタンのみにします */
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr; /* スマホでは特徴を1列に */
+        gap: 24px;
+    }
+
+    .diagnostic-card {
+        padding: 30px 20px;
+    }
+
+    .checkbox-container {
+        font-size: 0.95rem;
+        padding: 12px 14px;
+    }
+
+    .info-actions {
+        grid-template-columns: 1fr; /* スマホではネクストステップボタンを縦並びに */
+        gap: 16px;
+    }
+
+    .info-card-btn {
+        padding: 16px;
+    }
+}
